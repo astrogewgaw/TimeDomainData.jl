@@ -1,0 +1,7 @@
+name = "TimeDomainData"
+uuid = "05de5e89-5509-4d12-b219-f9b67abd371d"
+authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com> and contributors"]
+version = "0.0.1"
+
+[compat]
+julia = "1.8"
