@@ -163,3 +163,9 @@ using Test
         @test occursin("at 1500.0 MHz", summary(cube))
     end
 end
+
+using Aqua
+
+@testset "Aqua" begin
+    Aqua.test_all(TimeDomainData)
+end
