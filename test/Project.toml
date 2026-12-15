@@ -1,2 +1,6 @@
 [deps]
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+TimeDomainData = "05de5e89-5509-4d12-b219-f9b67abd371d"
+
+[sources]
+TimeDomainData = {path = ".."}
