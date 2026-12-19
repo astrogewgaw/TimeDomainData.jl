@@ -107,10 +107,10 @@ period(x::_Folded) = period(ephemeris(x))
 # --- header ------------------------------------------------------------------
 
 "The [`ObservationInfo`](@ref) header."
-info(x::AbstractTimeDomainData) = x.info
+info(x::AbstractTimeDomainRadioData) = x.info
 
 "Source name."
-source(x::AbstractTimeDomainData) = info(x).source
+source(x::AbstractTimeDomainRadioData) = info(x).source
 
 # --- helpers -----------------------------------------------------------------
 
@@ -153,7 +153,7 @@ Wrap `data` with the metadata of `x`. `data` must have the same size as `x`
 but may have a different element or array type. Use it to return typed
 results from routines that work on `parent(x)`.
 """
-function withdata(x::AbstractTimeDomainData, data::AbstractArray)
+function withdata(x::AbstractTimeDomainRadioData, data::AbstractArray)
     size(data) == size(x) ||
         throw(DimensionMismatch("new data has size $(size(data)), expected $(size(x))"))
     _withdata(x, data)

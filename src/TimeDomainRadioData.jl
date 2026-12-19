@@ -1,5 +1,5 @@
 """
-    TimeDomainData
+    TimeDomainRadioData
 
 Shared, dependency-free containers and an accessor interface for time-domain
 radio astronomy data: dynamic spectra, time series, DM–time transforms, folded
@@ -14,9 +14,9 @@ Conventions (see the README for details):
 - `DMTransform` is `nsamp × ndm`, so each column is a time series.
 - `FoldedCube` is `nbin × nchan × nsubint`.
 """
-module TimeDomainData
+module TimeDomainRadioData
 
-export AbstractTimeDomainData, DMTransform, DynamicSpectrum, FoldEphemeris, FoldedCube,
+export AbstractTimeDomainRadioData, DMTransform, DynamicSpectrum, FoldEphemeris, FoldedCube,
     ObservationInfo, PulseProfile, TimeSeries
 
 export bandwidth, channelwidth, descending, dm, dms, duration, ephemeris, fcentre, fhigh,

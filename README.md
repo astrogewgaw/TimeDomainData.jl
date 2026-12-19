@@ -1,11 +1,15 @@
 <div align="center">
-<h1><code>TimeDomainData.jl</code></h1>
+<h1><code>TimeDomainRadioData.jl</code></h1>
 <h4><i>Containers for time-domain radio astronomy data, in Julia.</i></h4>
 <br/>
 
 ![License][license]
 ![GitHub Stars][stars]
 [![Gitmoji Badge][gitmoji_badge]][gitmoji]
+[![CI][ci_badge]][ci]
+[![Coverage][coverage_badge]][coverage]
+[![Code Style: Blue][blue_badge]][blue]
+[![Code Style: Runic][runic_badge]][runic]
 
 <br/>
 </div>
@@ -19,7 +23,7 @@ Every type subtypes `AbstractArray` and forwards to its `data` field. Any functi
 Install it by typing and running:
 
 ```bash
-] add TimeDomainData
+] add TimeDomainRadioData
 ```
 
 in the Julia REPL.
@@ -48,7 +52,7 @@ in the Julia REPL.
 ## Usage
 
 ```julia
-using TimeDomainData
+using TimeDomainRadioData
 
 ds = DynamicSpectrum(rand(Float32, 64, 1024); fch1=1500, foff=-1, tsamp=1e-3)
 ts = timeseries(ds)            # sum over channels -> TimeSeries
@@ -66,11 +70,11 @@ info source
 descending timeseries profile withdata
 ```
 
-Some other packages export the same names: CairoMakie exports `TimeSeries` and `timeseries`, and Distributions `nsamples`. When using them together, import the names you need explicitly, e.g. `using TimeDomainData: TimeSeries, sampletime`.
+Some other packages export the same names: CairoMakie exports `TimeSeries` and `timeseries`, and Distributions `nsamples`. When using them together, import the names you need explicitly, e.g. `using TimeDomainRadioData: TimeSeries, sampletime`.
 
 ## Integrating other packages
 
-TimeDomainData depends on nothing. Each other package depends on it and adds methods for its types next to its existing array-based ones, which stay unchanged. Packages that also have accessors named `dms`, `ndms` or `nsamples` add their methods to TimeDomainData's functions, so there is one function per name.
+TimeDomainRadioData depends on nothing. Each other package depends on it and adds methods for its types next to its existing array-based ones, which stay unchanged. Packages that also have accessors named `dms`, `ndms` or `nsamples` add their methods to TimeDomainRadioData's functions, so there is one function per name.
 
 - **I/O packages** add typed methods to their existing functions, such as `loadfil(DynamicSpectrum, f)`, `savefil(f, ds)` and `loadpfd(FoldedCube, f)`.
 - **Algorithm packages** unpack the metadata, call their array method and wrap the result, e.g. in DirectDedispersion:
@@ -91,5 +95,13 @@ TimeDomainData depends on nothing. Each other package depends on it and adds met
 [directdedispersion]: https://github.com/astrogewgaw/DirectDedispersion.jl
 [epochfolding]: https://github.com/astrogewgaw/EpochFolding.jl
 [gitmoji_badge]: https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?style=for-the-badge
-[stars]: https://img.shields.io/github/stars/astrogewgaw/TimeDomainData.jl?style=for-the-badge
-[license]: https://img.shields.io/github/license/astrogewgaw/TimeDomainData.jl?style=for-the-badge
+[stars]: https://img.shields.io/github/stars/astrogewgaw/TimeDomainRadioData.jl?style=for-the-badge
+[license]: https://img.shields.io/github/license/astrogewgaw/TimeDomainRadioData.jl?style=for-the-badge
+[ci]: https://github.com/astrogewgaw/TimeDomainRadioData.jl/actions/workflows/CI.yml
+[ci_badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/TimeDomainRadioData.jl/CI.yml?branch=main&label=CI&style=for-the-badge
+[coverage]: https://codecov.io/gh/astrogewgaw/TimeDomainRadioData.jl
+[coverage_badge]: https://img.shields.io/codecov/c/github/astrogewgaw/TimeDomainRadioData.jl?style=for-the-badge
+[blue]: https://github.com/JuliaDiff/BlueStyle
+[blue_badge]: https://img.shields.io/badge/code%20style-blue-4495d1.svg?style=for-the-badge
+[runic]: https://github.com/fredrikekre/Runic.jl
+[runic_badge]: https://img.shields.io/badge/code_style-%E1%9A%B1%E1%9A%A2%E1%9A%BE%E1%9B%81%E1%9A%B2-black?style=for-the-badge

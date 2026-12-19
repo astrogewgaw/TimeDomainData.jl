@@ -1,4 +1,4 @@
-name = "TimeDomainData"
+name = "TimeDomainRadioData"
 version = "0.1.0"
 uuid = "05de5e89-5509-4d12-b219-f9b67abd371d"
 authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com>"]

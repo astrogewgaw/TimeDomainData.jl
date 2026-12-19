@@ -1,22 +1,22 @@
 """
-    AbstractTimeDomainData{T,N} <: AbstractArray{T,N}
+    AbstractTimeDomainRadioData{T,N} <: AbstractArray{T,N}
 
 Supertype of all containers in this package. Every subtype wraps an array in
 its `data` field and behaves as that array (`size`, indexing, `parent`), so it
 can be passed straight to functions that accept plain arrays.
 """
-abstract type AbstractTimeDomainData{T,N} <: AbstractArray{T,N} end
+abstract type AbstractTimeDomainRadioData{T,N} <: AbstractArray{T,N} end
 
-Base.parent(x::AbstractTimeDomainData) = x.data
-Base.size(x::AbstractTimeDomainData) = size(parent(x))
-Base.axes(x::AbstractTimeDomainData) = axes(parent(x))
-Base.IndexStyle(::Type{<:AbstractTimeDomainData}) = IndexCartesian()
-Base.@propagate_inbounds Base.getindex(x::AbstractTimeDomainData{T,N}, I::Vararg{Int,N}) where {T,N} =
+Base.parent(x::AbstractTimeDomainRadioData) = x.data
+Base.size(x::AbstractTimeDomainRadioData) = size(parent(x))
+Base.axes(x::AbstractTimeDomainRadioData) = axes(parent(x))
+Base.IndexStyle(::Type{<:AbstractTimeDomainRadioData}) = IndexCartesian()
+Base.@propagate_inbounds Base.getindex(x::AbstractTimeDomainRadioData{T,N}, I::Vararg{Int,N}) where {T,N} =
     getindex(parent(x), I...)
-Base.@propagate_inbounds Base.getindex(x::AbstractTimeDomainData, i::Int) = getindex(parent(x), i)
-Base.@propagate_inbounds Base.setindex!(x::AbstractTimeDomainData{T,N}, v, I::Vararg{Int,N}) where {T,N} =
+Base.@propagate_inbounds Base.getindex(x::AbstractTimeDomainRadioData, i::Int) = getindex(parent(x), i)
+Base.@propagate_inbounds Base.setindex!(x::AbstractTimeDomainRadioData{T,N}, v, I::Vararg{Int,N}) where {T,N} =
     setindex!(parent(x), v, I...)
-Base.@propagate_inbounds Base.setindex!(x::AbstractTimeDomainData, v, i::Int) = setindex!(parent(x), v, i)
+Base.@propagate_inbounds Base.setindex!(x::AbstractTimeDomainRadioData, v, i::Int) = setindex!(parent(x), v, i)
 
 """
     ObservationInfo(; source="", telescope="", backend="", ra=NaN, dec=NaN,
@@ -81,7 +81,7 @@ DM the data have already been dedispersed to (0 for raw data). For
 dedispersed data, `fref` is the frequency (MHz) whose arrival times the time
 axis gives: see [`reffreq`](@ref).
 """
-struct DynamicSpectrum{T,A<:AbstractMatrix{T}} <: AbstractTimeDomainData{T,2}
+struct DynamicSpectrum{T,A<:AbstractMatrix{T}} <: AbstractTimeDomainRadioData{T,2}
     data::A
     fch1::Float64
     foff::Float64
@@ -110,7 +110,7 @@ A (usually dedispersed) time series sampled every `tsamp` seconds, starting at
 MJD `tstart`, at dispersion measure `dm`, giving arrival times at the frequency
 `fref` (MHz): see [`reffreq`](@ref).
 """
-struct TimeSeries{T,A<:AbstractVector{T}} <: AbstractTimeDomainData{T,1}
+struct TimeSeries{T,A<:AbstractVector{T}} <: AbstractTimeDomainRadioData{T,1}
     data::A
     tsamp::Float64
     tstart::Float64
@@ -134,7 +134,7 @@ Dedispersed data of size `nsamp × ndm`: column `j` is the time series at
 `dms[j]`, giving arrival times at the frequency `fref` (MHz): see
 [`reffreq`](@ref).
 """
-struct DMTransform{T,A<:AbstractMatrix{T}} <: AbstractTimeDomainData{T,2}
+struct DMTransform{T,A<:AbstractMatrix{T}} <: AbstractTimeDomainRadioData{T,2}
     data::A
     dms::Vector{Float64}
     tsamp::Float64
@@ -167,7 +167,7 @@ the observation. `ephemeris` is the [`FoldEphemeris`](@ref) used to fold.
 [`reffreq`](@ref)), and `tsamp` the sampling time (s) of the folded data: `NaN`
 if not recorded.
 """
-struct FoldedCube{T,A<:AbstractArray{T,3}} <: AbstractTimeDomainData{T,3}
+struct FoldedCube{T,A<:AbstractArray{T,3}} <: AbstractTimeDomainRadioData{T,3}
     data::A
     freqs::Vector{Float64}
     subtimes::Vector{Float64}
@@ -199,7 +199,7 @@ FoldedCube(data::AbstractArray{<:Any,3}; freqs, subtimes, ephemeris, dm=0.0, inf
 A folded pulse profile with `length(data)` phase bins. `fref` and `tsamp` are
 as for [`FoldedCube`](@ref).
 """
-struct PulseProfile{T,A<:AbstractVector{T}} <: AbstractTimeDomainData{T,1}
+struct PulseProfile{T,A<:AbstractVector{T}} <: AbstractTimeDomainRadioData{T,1}
     data::A
     eph::FoldEphemeris
     dm::Float64

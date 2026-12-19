@@ -1,7 +1,7 @@
-using TimeDomainData
+using TimeDomainRadioData
 using Test
 
-@testset "TimeDomainData.jl" begin
+@testset "TimeDomainRadioData.jl" begin
     @testset "DynamicSpectrum" begin
         data = reshape(Float32.(1:12), 4, 3)
         ds = DynamicSpectrum(data; fch1=1500, foff=-10, tsamp=1e-3, tstart=60000.0,
@@ -167,5 +167,5 @@ end
 using Aqua
 
 @testset "Aqua" begin
-    Aqua.test_all(TimeDomainData)
+    Aqua.test_all(TimeDomainRadioData)
 end
