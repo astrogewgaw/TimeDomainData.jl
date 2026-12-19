@@ -1,9 +1,9 @@
 # Accessors. Frequencies in MHz, times in seconds, epochs in MJD.
 
-const _Spectral = Union{DynamicSpectrum,FoldedCube}
-const _Sampled = Union{DynamicSpectrum,TimeSeries,DMTransform}
-const _Folded = Union{FoldedCube,PulseProfile}
-const _Dispersed = Union{DynamicSpectrum,TimeSeries,FoldedCube,PulseProfile}
+const _Spectral = Union{DynamicSpectrum, FoldedCube}
+const _Sampled = Union{DynamicSpectrum, TimeSeries, DMTransform}
+const _Folded = Union{FoldedCube, PulseProfile}
+const _Dispersed = Union{DynamicSpectrum, TimeSeries, FoldedCube, PulseProfile}
 
 # --- frequency ---------------------------------------------------------------
 
@@ -12,7 +12,7 @@ const _Dispersed = Union{DynamicSpectrum,TimeSeries,FoldedCube,PulseProfile}
 
 Centre frequency (MHz) of each channel, in storage order.
 """
-freqs(ds::DynamicSpectrum) = range(ds.fch1; step=ds.foff, length=nchans(ds))
+freqs(ds::DynamicSpectrum) = range(ds.fch1; step = ds.foff, length = nchans(ds))
 freqs(c::FoldedCube) = c.freqs
 
 "Number of frequency channels (or subbands)."
@@ -44,7 +44,7 @@ fcentre(x::_Spectral) = (fhigh(x) + flow(x)) / 2
 Time (s) of each sample relative to the first one. For a `FoldedCube`, the
 start time of each subintegration.
 """
-times(x::_Sampled) = range(0.0; step=x.tsamp, length=nsamples(x))
+times(x::_Sampled) = range(0.0; step = x.tsamp, length = nsamples(x))
 times(c::FoldedCube) = c.subtimes
 
 "Number of time samples."
@@ -56,7 +56,7 @@ nsamples(dmt::DMTransform) = size(dmt, 1)
 Sampling time in seconds. For folded data, that of the data that were folded
 (`NaN` if not recorded).
 """
-sampletime(x::Union{_Sampled,_Folded}) = x.tsamp
+sampletime(x::Union{_Sampled, _Folded}) = x.tsamp
 
 "MJD of the first sample."
 starttime(x::_Sampled) = x.tstart
@@ -83,7 +83,7 @@ gives: a pulse that reaches `reffreq(x)` at time `t` appears at `t` in `x`.
 `Inf` means delays were removed to infinite frequency; `NaN` that the
 reference is not recorded, as for raw data at DM 0, where it does not matter.
 """
-reffreq(x::Union{_Sampled,_Folded}) = x.fref
+reffreq(x::Union{_Sampled, _Folded}) = x.fref
 
 # --- folding -----------------------------------------------------------------
 
@@ -95,7 +95,7 @@ nbins(p::PulseProfile) = length(p)
 nsubints(c::FoldedCube) = size(c, 3)
 
 "Phase (in turns, from 0) at the start of each bin."
-phases(x::_Folded) = range(0.0; step=1 / nbins(x), length=nbins(x))
+phases(x::_Folded) = range(0.0; step = 1 / nbins(x), length = nbins(x))
 
 "The [`FoldEphemeris`](@ref) used to fold the data."
 ephemeris(x::_Folded) = x.eph
@@ -125,8 +125,16 @@ order it is returned as is; otherwise a reversed-channel view is returned, with
 function descending(ds::DynamicSpectrum)
     ds.foff < 0 && return ds
     n = nchans(ds)
-    DynamicSpectrum(view(parent(ds), n:-1:1, :), last(freqs(ds)), -ds.foff,
-                    ds.tsamp, ds.tstart, ds.dm, ds.info, ds.fref)
+    return DynamicSpectrum(
+        view(parent(ds), n:-1:1, :),
+        last(freqs(ds)),
+        -ds.foff,
+        ds.tsamp,
+        ds.tstart,
+        ds.dm,
+        ds.info,
+        ds.fref,
+    )
 end
 
 """
@@ -135,16 +143,22 @@ end
 Sum over channels and return the result as a [`TimeSeries`](@ref) at the DM
 (and reference frequency) of `ds`.
 """
-timeseries(ds::DynamicSpectrum) =
-    TimeSeries(vec(sum(parent(ds); dims=1)), ds.tsamp, ds.tstart, ds.dm, ds.info, ds.fref)
+function timeseries(ds::DynamicSpectrum)
+    return TimeSeries(
+        vec(sum(parent(ds); dims = 1)), ds.tsamp, ds.tstart, ds.dm, ds.info, ds.fref
+    )
+end
 
 """
     profile(c::FoldedCube)
 
 Sum over channels and subintegrations and return a [`PulseProfile`](@ref).
 """
-profile(c::FoldedCube) =
-    PulseProfile(vec(sum(parent(c); dims=(2, 3))), c.eph, c.dm, c.info, c.fref, c.tsamp)
+function profile(c::FoldedCube)
+    return PulseProfile(
+        vec(sum(parent(c); dims = (2, 3))), c.eph, c.dm, c.info, c.fref, c.tsamp
+    )
+end
 
 """
     withdata(x, data)
@@ -156,10 +170,14 @@ results from routines that work on `parent(x)`.
 function withdata(x::AbstractTimeDomainRadioData, data::AbstractArray)
     size(data) == size(x) ||
         throw(DimensionMismatch("new data has size $(size(data)), expected $(size(x))"))
-    _withdata(x, data)
+    return _withdata(x, data)
 end
-_withdata(x::DynamicSpectrum, d) = DynamicSpectrum(d, x.fch1, x.foff, x.tsamp, x.tstart, x.dm, x.info, x.fref)
+function _withdata(x::DynamicSpectrum, d)
+    return DynamicSpectrum(d, x.fch1, x.foff, x.tsamp, x.tstart, x.dm, x.info, x.fref)
+end
 _withdata(x::TimeSeries, d) = TimeSeries(d, x.tsamp, x.tstart, x.dm, x.info, x.fref)
 _withdata(x::DMTransform, d) = DMTransform(d, x.dms, x.tsamp, x.tstart, x.info, x.fref)
-_withdata(x::FoldedCube, d) = FoldedCube(d, x.freqs, x.subtimes, x.eph, x.dm, x.info, x.fref, x.tsamp)
+function _withdata(x::FoldedCube, d)
+    return FoldedCube(d, x.freqs, x.subtimes, x.eph, x.dm, x.info, x.fref, x.tsamp)
+end
 _withdata(x::PulseProfile, d) = PulseProfile(d, x.eph, x.dm, x.info, x.fref, x.tsamp)

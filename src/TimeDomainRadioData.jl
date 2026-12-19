@@ -16,12 +16,12 @@ Conventions (see the README for details):
 """
 module TimeDomainRadioData
 
-export AbstractTimeDomainRadioData, DMTransform, DynamicSpectrum, FoldEphemeris, FoldedCube,
-    ObservationInfo, PulseProfile, TimeSeries
+export AbstractTimeDomainRadioData, DMTransform, DynamicSpectrum, FoldEphemeris, FoldedCube
+export ObservationInfo, PulseProfile, TimeSeries
 
-export bandwidth, channelwidth, descending, dm, dms, duration, ephemeris, fcentre, fhigh,
-    flow, freqs, info, nbins, nchans, ndms, nsamples, nsubints, period, phases, profile,
-    reffreq, sampletime, source, starttime, times, timeseries, withdata
+export bandwidth, channelwidth, descending, dm, dms, duration, ephemeris, fcentre, fhigh
+export flow, freqs, info, nbins, nchans, ndms, nsamples, nsubints, period, phases, profile
+export reffreq, sampletime, source, starttime, times, timeseries, withdata
 
 include("types.jl")
 include("interface.jl")
